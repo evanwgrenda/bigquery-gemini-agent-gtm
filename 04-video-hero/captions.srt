@@ -1,0 +1,47 @@
+1
+00:00:00,200 --> 00:00:04,000
+Your AI agent writes valid SQL...
+
+2
+00:00:04,000 --> 00:00:07,800
+and still gets it wrong 81% of the time.
+
+3
+00:00:08,000 --> 00:00:13,000
+Stage 1: Raw BigQuery Alone burns 54k tokens guessing cryptic columns—
+
+4
+00:00:13,000 --> 00:00:17,800
+mixing old rules, unverified feeds, and future dates (18.8% Accuracy).
+
+5
+00:00:18,000 --> 00:00:23,000
+Stage 2: Knowledge Catalog & Context Sets read governed definitions and joins first—
+
+6
+00:00:23,000 --> 00:00:27,800
+43.8% Accuracy, 90% Fewer Tokens, and 2x Faster.
+
+7
+00:00:28,000 --> 00:00:33,000
+Stage 3: Dynamic Rules + Human Review let stewards preview and approve updates—
+
+8
+00:00:33,000 --> 00:00:37,800
+68.8% Accuracy, Updated in Seconds, without rewriting code.
+
+9
+00:00:38,000 --> 00:00:43,500
+Stage 4: Private Gemini Agent Memory tests metrics safely before automated BigQuery checks—
+
+10
+00:00:43,500 --> 00:00:48,800
+promoting shared truth for 81.2% Accuracy and 100% Safety on turn one.
+
+11
+00:00:49,000 --> 00:00:52,800
+Build Context Sets and connect Gemini Agent Memory this week.
+
+12
+00:00:52,800 --> 00:00:55,800
+Credits: Raghvender Arni, Andi Gutmans, Aparna Ramani, Upasana Pati, GoogleFDE.

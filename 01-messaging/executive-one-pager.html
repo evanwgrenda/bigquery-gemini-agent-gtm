@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Brief — From Guessing SQL to Governed Agent Truth</title>
+  <style>
+    :root {
+      --dark-slate: #0F172A;
+      --dark-slate-elevated: #1E293B;
+      --dark-border: #334155;
+      --light-executive: #FFFFFF;
+      --light-subtle: #F8FAFC;
+      --light-border: #E2E8F0;
+
+      --ink-dark-primary: #F8FAFC;
+      --ink-dark-secondary: #CBD5E1;
+      --ink-dark-muted: #94A3B8;
+
+      --ink-light-primary: #0F172A;
+      --ink-light-secondary: #475569;
+      --ink-light-muted: #64748B;
+
+      --google-red: #D93025;
+      --google-yellow: #F9AB00;
+      --google-blue: #1A73E8;
+      --google-green: #1E8E3E;
+
+      --font-sans: "Google Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @page {
+      size: 1240px 1754px;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1240px;
+      height: 1754px;
+      background-color: var(--light-executive);
+      color: var(--ink-light-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .page {
+      width: 1240px;
+      height: 1754px;
+      display: flex;
+      flex-direction: column;
+      background: var(--light-executive);
+    }
+
+    /* Google 4-color top accent bar */
+    .top-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 6px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .top-bar .b1 { background: var(--google-blue); }
+    .top-bar .b2 { background: var(--google-red); }
+    .top-bar .b3 { background: var(--google-yellow); }
+    .top-bar .b4 { background: var(--google-green); }
+
+    /* Executive Dark Slate Header */
+    .hero {
+      background-color: var(--dark-slate);
+      color: var(--ink-dark-primary);
+      padding: 44px 56px 40px 56px;
+      border-bottom: 1px solid var(--dark-border);
+      flex-shrink: 0;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--google-blue);
+      background: rgba(26, 115, 232, 0.14);
+      border: 1px solid rgba(26, 115, 232, 0.35);
+      padding: 6px 14px;
+      border-radius: 9999px;
+    }
+
+    .doc-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-dark-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark-primary);
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--ink-dark-secondary);
+      max-width: 1020px;
+    }
+
+    .hero-sub strong {
+      color: var(--ink-dark-primary);
+      font-weight: 600;
+    }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .kpi-card {
+      background: var(--dark-slate-elevated);
+      border: 1px solid var(--dark-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-dark-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark-primary);
+      line-height: 1.15;
+    }
+
+    .kpi-value.accent-green { color: #4ADE80; }
+    .kpi-value.accent-blue { color: #60A5FA; }
+    .kpi-value.accent-yellow { color: #FACC15; }
+
+    .kpi-detail {
+      font-size: 13px;
+      color: var(--ink-dark-secondary);
+      margin-top: 4px;
+    }
+
+    /* Main Content Body */
+    .content {
+      padding: 40px 56px 32px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      flex: 1;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--light-border);
+      padding-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-light-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .section-note {
+      font-size: 13px;
+      color: var(--ink-light-muted);
+    }
+
+    /* 4-Stage Progression Grid */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .stage-card {
+      background: var(--light-subtle);
+      border: 1px solid var(--light-border);
+      border-top-width: 4px;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stage-card.s1 { border-top-color: var(--google-red); }
+    .stage-card.s2 { border-top-color: var(--google-yellow); }
+    .stage-card.s3 { border-top-color: var(--google-blue); }
+    .stage-card.s4 { border-top-color: var(--google-green); }
+
+    .stage-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .s1 .stage-badge { color: var(--google-red); }
+    .s2 .stage-badge { color: #B45309; }
+    .s3 .stage-badge { color: var(--google-blue); }
+    .s4 .stage-badge { color: var(--google-green); }
+
+    .stage-name {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink-light-primary);
+      margin-bottom: 10px;
+    }
+
+    .stage-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-light-secondary);
+    }
+
+    .stage-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--light-border);
+    }
+
+    .metric-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: var(--light-executive);
+      border: 1px solid var(--light-border);
+      color: var(--ink-light-primary);
+    }
+
+    .s1 .metric-pill.primary { border-color: rgba(217, 48, 37, 0.35); color: var(--google-red); background: rgba(217, 48, 37, 0.06); }
+    .s2 .metric-pill.primary { border-color: rgba(249, 171, 0, 0.45); color: #92400E; background: rgba(249, 171, 0, 0.1); }
+    .s3 .metric-pill.primary { border-color: rgba(26, 115, 232, 0.35); color: var(--google-blue); background: rgba(26, 115, 232, 0.06); }
+    .s4 .metric-pill.primary { border-color: rgba(30, 142, 62, 0.35); color: var(--google-green); background: rgba(30, 142, 62, 0.08); }
+
+    /* Two-Column Middle: Why Now + Buyer Value */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 28px;
+    }
+
+    .panel {
+      background: var(--light-executive);
+      border: 1px solid var(--light-border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .why-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .why-list li {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-light-secondary);
+      padding-left: 16px;
+      border-left: 3px solid var(--google-blue);
+    }
+
+    .why-list li strong {
+      color: var(--ink-light-primary);
+      display: block;
+      margin-bottom: 2px;
+      font-size: 14.5px;
+    }
+
+    .buyer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .buyer-card {
+      background: var(--light-subtle);
+      border: 1px solid var(--light-border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .buyer-role {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-light-primary);
+      margin-bottom: 5px;
+    }
+
+    .buyer-hook {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-light-secondary);
+    }
+
+    /* Caveat Callout */
+    .caveat-box {
+      background: var(--light-subtle);
+      border: 1px solid var(--light-border);
+      border-left: 4px solid var(--dark-slate);
+      border-radius: 8px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .caveat-text {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink-light-secondary);
+    }
+
+    .caveat-text strong {
+      color: var(--ink-light-primary);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--light-subtle);
+      border-top: 1px solid var(--light-border);
+      padding: 20px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--ink-light-muted);
+      flex-shrink: 0;
+    }
+
+    .footer strong {
+      color: var(--ink-light-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-bar">
+      <div class="b1"></div>
+      <div class="b2"></div>
+      <div class="b3"></div>
+      <div class="b4"></div>
+    </div>
+
+    <header class="hero">
+      <div class="eyebrow-row">
+        <span class="eyebrow">Google Cloud Executive GTM Brief</span>
+        <span class="doc-tag">BigQuery + Knowledge Catalog + Gemini Agent</span>
+      </div>
+      <h1>From Guessing SQL to Governed Agent Truth</h1>
+      <p class="hero-sub">
+        Connecting an intelligent data catalog (<strong>Knowledge Catalog + Context Sets</strong>) and <strong>Gemini Agent Memory</strong> to BigQuery takes AI agents from guessing raw tables (<strong>18.8% accuracy</strong>) to trusted, shared answers (<strong>81.2% accuracy</strong>, <strong>90% fewer tokens</strong>, <strong>100% safety compliance</strong>).
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label">Accuracy Leap</div>
+          <div class="kpi-value accent-green">18.8% &rarr; 81.2%</div>
+          <div class="kpi-detail">Stage 1 raw SQL vs. Stage 4 governed truth</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Token Efficiency</div>
+          <div class="kpi-value accent-blue">90% Fewer</div>
+          <div class="kpi-detail">Down from 54k tokens on raw BigQuery</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Execution Speed</div>
+          <div class="kpi-value accent-yellow">2x Faster</div>
+          <div class="kpi-detail">Governed definitions &amp; joins read first</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Enterprise Trust</div>
+          <div class="kpi-value accent-green">100% Safety</div>
+          <div class="kpi-detail">Automated safety + BigQuery promotion</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section>
+        <div class="section-header">
+          <h2 class="section-title">The 4-Stage Progression to Governed Agent Truth</h2>
+          <span class="section-note">Measured progression from raw schema guessing to shared institutional memory</span>
+        </div>
+
+        <div class="stages-grid">
+          <div class="stage-card s1">
+            <div>
+              <div class="stage-badge">Stage 1</div>
+              <div class="stage-name">Raw BigQuery Alone</div>
+              <p class="stage-desc">
+                Guesses cryptic column names; writes valid SQL that gives the wrong answer by mixing old rules, unverified feeds, and future dates.
+              </p>
+            </div>
+            <div class="stage-metrics">
+              <span class="metric-pill primary">18.8% Accuracy</span>
+              <span class="metric-pill">54k Tokens</span>
+            </div>
+          </div>
+
+          <div class="stage-card s2">
+            <div>
+              <div class="stage-badge">Stage 2</div>
+              <div class="stage-name">Knowledge Catalog &amp; Context Sets</div>
+              <p class="stage-desc">
+                Self-learning knowledge catalog powered by context sets; agent reads governed definitions and verified table joins first.
+              </p>
+            </div>
+            <div class="stage-metrics">
+              <span class="metric-pill primary">43.8% Accuracy</span>
+              <span class="metric-pill">90% Fewer Tokens</span>
+              <span class="metric-pill">2x Faster</span>
+            </div>
+          </div>
+
+          <div class="stage-card s3">
+            <div>
+              <div class="stage-badge">Stage 3</div>
+              <div class="stage-name">Dynamic Rules + Human Review</div>
+              <p class="stage-desc">
+                Business rules change fast; steward previews and approves proposed updates without code rewrites—instant propagation with human sign-off.
+              </p>
+            </div>
+            <div class="stage-metrics">
+              <span class="metric-pill primary">68.8% Accuracy</span>
+              <span class="metric-pill">Updated in Seconds</span>
+            </div>
+          </div>
+
+          <div class="stage-card s4">
+            <div>
+              <div class="stage-badge">Stage 4</div>
+              <div class="stage-name">Agent Memory + Shared Catalog</div>
+              <p class="stage-desc">
+                Private Gemini Agent memory lets teams test working metrics safely without leaking rough notes; automated safety + BigQuery check promotes proven metrics for turn-one trusted answers.
+              </p>
+            </div>
+            <div class="stage-metrics">
+              <span class="metric-pill primary">81.2% Accuracy</span>
+              <span class="metric-pill">100% Safety</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="two-col">
+        <div class="panel">
+          <div class="section-header">
+            <h2 class="section-title">Why Now</h2>
+          </div>
+          <ul class="why-list">
+            <li>
+              <strong>Valid SQL &ne; Right Answer</strong>
+              Production agents cannot rely on 18.8% accuracy from raw table guessing.
+            </li>
+            <li>
+              <strong>Unit Economics at Scale</strong>
+              54k tokens per run blocks adoption; Context Sets cut tokens by 90% and run 2x faster.
+            </li>
+            <li>
+              <strong>Governance at Business Speed</strong>
+              Stewards approve dynamic rule updates in seconds without engineering code rewrites.
+            </li>
+            <li>
+              <strong>Safe Institutional Memory</strong>
+              Private experimentation stays isolated until automated safety + BigQuery checks pass.
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="section-header">
+            <h2 class="section-title">Executive Value by Buyer</h2>
+          </div>
+          <div class="buyer-grid">
+            <div class="buyer-card">
+              <div class="buyer-role">CDO / Head of Data</div>
+              <div class="buyer-hook">Turn-one trusted answers with human-in-the-loop rule sign-off (updated in seconds) and 100% safety compliance.</div>
+            </div>
+            <div class="buyer-card">
+              <div class="buyer-role">CIO / VP Engineering</div>
+              <div class="buyer-hook">90% fewer tokens, 2x faster execution, and zero brittle prompt or pipeline rewrites when business rules evolve.</div>
+            </div>
+            <div class="buyer-card">
+              <div class="buyer-role">Head of AI / ML</div>
+              <div class="buyer-hook">Systematic 18.8% &rarr; 81.2% accuracy progression grounded in Context Sets and verified Agent Memory.</div>
+            </div>
+            <div class="buyer-card">
+              <div class="buyer-role">Analytics Engineering Lead</div>
+              <div class="buyer-hook">Stops agents from querying unverified feeds or future dates; safe private sandbox before shared catalog promotion.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="caveat-box">
+        <div class="caveat-text">
+          <strong>Benchmark &amp; Proof Discipline:</strong> Initial benchmark; accuracy can be pushed even higher by running stronger evaluations on actual business data. All figures reflect verified benchmark runs; zero fabricated customer logos or quotes.
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>Credits:</strong> Raghvender Arni (Builder at Google), Andi Gutmans, Aparna Ramani, Upasana Pati, GoogleFDE
+      </div>
+      <div>
+        Source: linkedin.com/feed/update/urn:li:activity:7535349290244935680/
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
